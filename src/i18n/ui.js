@@ -53,6 +53,12 @@ export const ui = {
         experiences: "Experiences",
         education: "Education",
       },
+      recommendationSection: {
+        email: "Email",
+        unavailable: "No recommendations available.",
+        linkedInNote: "Recommendations are publicly available on LinkedIn",
+        linkedInButton: "LinkedIn Recommendations",
+      },
     },
 
     projects: { title: "Works & Projects" },
@@ -144,6 +150,12 @@ export const ui = {
         experiences: "Työkokemus",
         education: "Koulutus",
         recommendations: "Suositukset",
+      },
+      recommendationSection: {
+        email: "Sähköposti",
+        unavailable: "Suosituksia ei ole saatavilla.",
+        linkedInNote: "Suositukset ovat luettavissa LinkedInissä",
+        linkedInButton: "Suositukset LinkedInissä",
       },
     },
 

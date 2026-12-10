@@ -126,8 +126,37 @@ const fi = {
       action: { label: "GitHub" },
     },
   },
-  
-  
+
+  recommendations: {
+    "tuomas-makila": {
+      title: "Ohjelmistotekniikan apulaisprofessori",
+      organization: "Turun yliopisto",
+      text: `Ohjasin Shyam Bhetuwalin pro gradu -tutkielmaa sekä hänen tutkimus- ja kehitystyötään Business Finlandin rahoittamassa Flavoria Flex -projektissa Turun yliopistossa. Työn aikana Shyam osoitti erinomaista kykyä yhdistää soveltava tekoälytutkimus käytännön ohjelmistotekniikkaan. Hän osallistui tutkimus- ja kehitystyön kaikkiin vaiheisiin, kuten tutkimukseen, tekoälymallien arviointiin, full-stack-kehitykseen, datan käsittelyputkiin, järjestelmäintegraatioon ja testaukseen todellisissa käyttöympäristöissä.
+
+Erityisen merkittävää oli hänen työnsä menetelmien kehittämisessä tekoälyn tuottamien ruokahavaintojen validointiin ja korjaamiseen kontekstuaalisen, standardoidun ja vertailukelpoisen datan avulla. Tämä osoitti hänen kykynsä yhdistää tutkimuksellinen ajattelu käytännön tekniseen toteutukseen. Hänen työnsä on johtanut myös kolmeen tieteelliseen julkaisuun, joista kahdessa hän oli ensimmäinen kirjoittaja.
+
+Shyam on erittäin oma-aloitteinen, tutkimussuuntautunut ja osaava, ja hän toimii tehokkaasti monitieteisissä yhteistyöryhmissä. Hän yhdistää vahvan ohjelmistotekniikan osaamisen tekoälyn ja koneoppimisen hyvään tuntemukseen sekä kykyyn lähestyä monimutkaisia ongelmia järjestelmällisesti ja kehittää käytännön ratkaisuja.
+
+Suosittelen Shyamia lämpimästi projektitutkijan, full-stack-kehittäjän, ohjelmistosuunnittelijan tai tekoäly- ja koneoppimisinsinöörin tehtäviin, erityisesti soveltavan tekoälyn, älykkäiden järjestelmien, ohjelmistotekniikan ja tutkimus- ja kehitystyön parissa. Olen vakuuttunut, että hänen tekninen osaamisensa, tutkimusvalmiutensa ja kykynsä työskennellä tehokkaasti eri alojen asiantuntijoiden kanssa ovat arvokkaita sekä akateemisessa tutkimuksessa että käytännön kehitystyössä.`,
+    },
+    "kirsi-laitinen": {
+      title:
+        "Biolääketieteen professori ja ravitsemus- ja ruokatutkimuskeskuksen johtaja",
+      organization: "Turun yliopiston lääketieteellinen tiedekunta",
+      text: `Minulla oli tilaisuus työskennellä Shyam Bhetuwalin kanssa Turun yliopiston Flavoria Flex -projektissa. Hän osallistui tekoälyratkaisujen kehittämiseen yhdistämällä koneoppimista, data-analytiikkaa ja sensoriteknologiaa. Hän osoitti vahvaa teknistä osaamista, tutkimuksellista otetta ja kykyä työskennellä tehokkaasti monitieteisissä ryhmissä. Hänen työnsä edisti myös tieteellisten julkaisujen syntymistä. Suosittelen häntä tekoälyn, ohjelmistotekniikan sekä tutkimus- ja kehitystyön tehtäviin.`,
+    },
+    "paavo-nevalainen": {
+      title:
+        "Vanhempi tutkija, data-analytiikka — algoritmit ja laskennallinen älykkyys",
+      organization: "Turun yliopisto",
+      text: `Suosittelen mielelläni Shyam Bhetuwalia hänen työhakemuksensa tueksi. Olen seurannut hänen työtään Flavoria Flex -projektissa, jossa hän sovelsi hahmontunnistusta ja koneoppimista haastavaan tehtävään: ruoka-annosten kalorimäärän arviointiin kuvista todellisessa laboratorioympäristössä. Hän osoitti kykynsä suunnitella, toteuttaa, arvioida ja integroida monimutkaisia tekoälyratkaisuja reaaliaikaisiin prosesseihin. Hänen työnsä yhdisti laitteistoja, ohjelmistoja, tekoäly- ja koneoppimismalleja, multimodaalisia menetelmiä sekä siirto-oppimista datan keräämisessä ja analysoinnissa.
+
+Hän kehitti myös automatisoituja prosesseja eri kielillä esitettyjen ruokanimien yhdistämiseksi suomenkielisiin termeihin sekä ravintoarvotietojen korjaamiseksi. Lisäksi hän edisti datankeruun automatisointia ja analysoi itsenäisesti kerättyä dataa. Hänen työnsä tuloksena syntyi ensimmäisen kirjoittajan artikkeli, joka hyväksyttiin IEEE:n Global Conference on Artificial Intelligence & Internet of Things (IEEE GCAIoT) 2025 -konferenssiin.
+
+Opetin Shyamille koneoppimista ja hahmontunnistusta, joista hän sai parhaan arvosanan (5/5). Hänellä on vahva osaaminen edistyneestä ohjelmistotekniikasta, data-analytiikasta, koneoppimisesta ja tekoälyalgoritmeista sekä konkreettista tutkimuskokemusta. Hän on erittäin motivoitunut, myönteinen, rehellinen ja tutkimussuuntautunut. Olen vakuuttunut, että hän menestyy vaativassa tutkimusympäristössä. Suosittelen häntä lämpimästi tutkijan ja tohtorikoulutettavan tehtäviin. Annan mielelläni lisätietoja tarvittaessa.`,
+    },
+  },
+
   // Keyed by publication id. Titles are official and stay in English.
   publications: {
     "energy-composition": {
@@ -198,6 +227,7 @@ export function getContent(lang) {
     experience: mergeByIndex(data.experience, fi.experience),
     education: mergeByIndex(data.education, fi.education),
     projects: mergeById(data.projects, fi.projects),
+    recommendations: mergeById(data.recommendations, fi.recommendations),
     publications: mergeById(data.publications, fi.publications),
   };
   return cache[lang];

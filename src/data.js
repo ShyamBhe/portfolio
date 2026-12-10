@@ -172,6 +172,7 @@ export const projects = [
 
 export const recommendations = [
   {
+    id: "tuomas-makila",
     author: "Tuomas Mäkilä",
     title: "Associate Professor of Software Engineering",
     organization: "University of Turku",
@@ -183,6 +184,7 @@ export const recommendations = [
   },
 
   {
+    id: "kirsi-laitinen",
     author: "Kirsi Laitinen",
     title:
       "Professor, Institute of Biomedicine and Director, Nutrition and Food Research Center",
@@ -192,6 +194,7 @@ export const recommendations = [
   },
 
   {
+    id: "paavo-nevalainen",
     author: "Paavo Nevalainen",
     title:
       "Senior Researcher, Data Analytics — Algorithmics and Computational Intelligence",

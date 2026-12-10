@@ -106,13 +106,13 @@ export default function About() {
                           <a
                             href={`mailto:${item.email}`}
                             className="recommendation-contact-link"
-                            aria-label={`Email ${item.author} at ${item.email}`}
+                            aria-label={`${t.about.recommendationSection.email}: ${item.author} (${item.email})`}
                           >
                             <i
                               className="fa-solid fa-envelope"
                               aria-hidden="true"
                             />
-                            Email: {item.email}
+                            {t.about.recommendationSection.email}: {item.email}
                           </a>
                         </div>
                       )}
@@ -120,12 +120,14 @@ export default function About() {
                   ))}
                 </div>
               ) : (
-                <p className="about-item-text">No recommendations available.</p>
+                <p className="about-item-text">
+                  {t.about.recommendationSection.unavailable}
+                </p>
               )}
 
               <div className="recommendation-footer">
                 <p className="recommendation-meta mb-2">
-                  Recommendations are publicly available on Linkedin
+                  {t.about.recommendationSection.linkedInNote}
                 </p>
 
                 <a
@@ -135,7 +137,7 @@ export default function About() {
                   className="linkedin-recommendations-button"
                 >
                   <i className="fa-brands fa-linkedin" aria-hidden="true" />
-                  LinkedIn Recommendations
+                  {t.about.recommendationSection.linkedInButton}
                   <span aria-hidden="true">↗</span>
                 </a>
               </div>
