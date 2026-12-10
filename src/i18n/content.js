@@ -90,9 +90,24 @@ const fi = {
           "VALITETTAVASTI — tämä on meneillään oleva tutkimusprojektimme, emmekä voi paljastaa kaikkea tietoa. Järjestelmä ei välttämättä ole julkisessa käytössä, koska siitä on tulossa patentoitava tuote. Tutkimus jatkuu monipuolisten tekoälymallien, multimodaalisen datan integroinnin ja muiden lähestymistapojen parissa.",
       },
     },
+    "software-engineering-agent": {
+      title: "Tekoälyavusteinen ohjelmistokehitysagentti",
+      text: "Tekoälypohjainen ohjelmistokehitysagentti automatisoi kehitystyönkulun tehtävien ymmärtämisestä koodipohjan tutkimiseen, toteutuksen suunnitteluun, koodin kirjoittamiseen, testien suorittamiseen, virheiden korjaamiseen, muutosten tarkistamiseen ja tietoturvatarkastuksiin. Toteutettu Claude API:lla, LangGraphilla, FastAPI:lla, Dockerilla ja GitHubilla. Agentti käyttää eristettyjä Git-haaroja, ja pull requestien yhdistäminen edellyttää ihmisen hyväksyntää.",
+      action: { label: "Lisätietoa" },
+    },
     "country-finder": {
       title: "Country Finder — tekoälyavusteinen sovellus",
       text: "Tekoälyavusteinen sovellus, jonka chatbotilta käyttäjät saavat yksityiskohtaista tietoa maista tai tarkkoja vastauksia maihin liittyviin kysymyksiin. Sovellus tarjoaa sekä tiivistelmän että yksityiskohtaiset tiedot maasta, antaa keskustella tekoälyavusteisen botin kanssa ja näyttää tiedot interaktiivisella kartalla. Toteutettu Reactilla, OpenAI:lla, Geminillä, React Hooksilla ja CSS:llä. Maatiedot haetaan Country Finder API:n avulla.",
+      action: { label: "Live-linkki" },
+    },
+    autoanalytics: {
+      title: "AutoAnalytics: automatisoitu data-analyysialusta",
+      text: "Verkkoalusta analysoi dataa automaattisesti ja päivittyy, kun uutta tai muuttunutta dataa saapuu. Se käsittelee vain uudet tai muuttuneet tietueet, puhdistaa CSV-, JSON-, XML- ja Excel-tiedostoja tunnistamalla puuttuvat arvot, poikkeamat ja kaksoiskappaleet sekä tuottaa ymmärrettäviä havaintoja ja kaavioita jakaumista, trendeistä ja korrelaatioista. Toteutettu Pythonilla, FastAPI:lla, pandasilla, SQLitella, Chart.js:llä ja Dockerilla.",
+      action: { label: "Live-linkki" },
+    },
+    "cv-maker": {
+      title: "Full-stack-CV:n luontisovellus",
+      text: "Full-stack-verkkosovellus ammattimaisten CV:iden nopeaan ja helppoon luomiseen. Ominaisuuksiin kuuluvat CV:n luonti, PDF-tiedostojen generointi, asiakirjojen jäsentäminen sekä ladattavat ja tulostettavat CV:t. Toteutettu FastAPI:lla, Pythonilla ja Reactilla sekä julkaistu Renderissä. Peruskäyttö ei vaadi kirjautumista; lataamista varten käyttäjän tulee rekisteröityä sähköpostiosoitteella ja salasanalla.",
       action: { label: "Live-linkki" },
     },
     ecommerce: {
@@ -105,10 +120,10 @@ const fi = {
       text: "Osa laajempaa T&K-projektia, toteutettu Reactilla ja Reduxilla, Python/FastAPI-taustajärjestelmällä ja tunnistautumisella. Todellinen tuote, joka kehitettiin yliopiston projektiin. Käyttöliittymä tehtiin opetuskäyttöön opiskelijoiden opinnäytetietojen hakua ja lataamista varten. Tässä esitetään vain esimerkkikäyttöliittymä.",
       action: { label: "Live-linkki" },
     },
-    "library-system": {
-      title: "Kirjastonhallintajärjestelmä",
-      text: "Työpöytäsovellus, joka on toteutettu MS Access -tietokannalla, C#:lla ja SQL:llä. Kirjastonhoitajat ja käyttäjät voivat kirjautua, hakea sekä lisätä ja päivittää kirjaston toimintoja, ja järjestelmä digitalisoi kirjaston työnkulun. Päivitettiin myöhemmin asiakkaalle Reactilla ja ASP .NET -verkkosovelluksena käyttäen MS Azurea tietokantana.",
-      action: { label: "Live-linkki" },
+    "learning-management-system": {
+      title: "Oppimisen hallintajärjestelmä",
+      text: "Full-stack-oppimisen hallintajärjestelmä opettajien, kurssien, opiskelijoiden, ilmoittautumisten, oppituntien, tietovisojen, tehtävien, läsnäolon ja opiskelijoiden edistymisen hallintaan. Teknologiat ja työkalut: ASP.NET Core, C#, Entity Framework, REST-rajapinnat, PostgreSQL/SQL Server, React, TypeScript, JWT-todennus, Docker, Visual Studio Code, Git, Swagger ja Vite.",
+      action: { label: "GitHub" },
     },
   },
   
@@ -126,6 +141,12 @@ const fi = {
     "hospital-feasibility": {
       type: "Konferenssijulkaisu · tammikuu 2026",
       text: "Yhteisjulkaisu, jossa raportoidaan FlavoriaFlexin toteutettavuustutkimus oikealla sairaalaosastolla. Tutkimuksessa arvioitiin, voiko tekoälypohjainen ruoantunnistus korvata potilaiden ravintoaineiden saannin manuaalisen ja subjektiivisen seurannan.",
+    },
+    "nepalilainen-ai-employment": {
+      type: "Artikkeli / media",
+      title: "Tekoäly muuttaa työelämää: mitä ohjelmistosuunnittelija tekee Suomessa nyt?",
+      text: "Tekoäly muuttaa paitsi työnteon tapoja myös työtehtäviä ja tarvittavia taitoja. Viekö tekoäly työpaikkoja vai luoko se uusia mahdollisuuksia? Tämä on Nepali Lainenissa, suomalaisessa mediassa, julkaistu tutkimusartikkelini, jossa käsittelen tekoälyn vaikutuksia työllisyyteen ja tarjoan näkemyksiä Suomessa työskenteleville ohjelmistosuunnittelijoille.",
+      buttonText: "Lue koko artikkeli",
     },
   },
 };

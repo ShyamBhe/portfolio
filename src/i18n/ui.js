@@ -17,6 +17,11 @@ export const ui = {
       closeMenu: "Close menu",
     },
 
+    navigation: {
+      aiInfo: "AI Info",
+      openSourceProjects: "Open Source Projects",
+    },
+
     hero: {
       photoAlt: "Portrait of Shyam",
       hello: "Hello World, I'm",
@@ -101,6 +106,11 @@ export const ui = {
       toDark: "Vaihda tummaan teemaan",
       menu: "Avaa tai sulje valikko",
       closeMenu: "Sulje valikko",
+    },
+
+    navigation: {
+      aiInfo: "Tietoa tekoälystä",
+      openSourceProjects: "Avoimen lähdekoodin projektit",
     },
 
     hero: {

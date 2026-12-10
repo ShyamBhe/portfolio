@@ -109,7 +109,7 @@ export default function Nav() {
                 </BsNav.Link>
               ))}
 
-              {/* AI Info external navigation link */}
+              {/* External AI information page */}
               <BsNav.Link
                 href={aiInfoUrl}
                 target="_blank"
@@ -117,9 +117,8 @@ export default function Nav() {
                 onClick={() => setExpanded(false)}
               >
                 <i className="fa fa-newspaper"></i>{" "}
-                AI Info
+                {t.navigation.aiInfo}
               </BsNav.Link>
-              {/* AI Info external navigation link */}
              <BsNav.Link
                href="https://github.com/ShyamBhe"
                target="_blank"
@@ -127,7 +126,7 @@ export default function Nav() {
                onClick={() => setExpanded(false)}
               >
                <i className="fa fa-github"></i>{" "}
-               Open Source Projects
+               {t.navigation.openSourceProjects}
               </BsNav.Link>
             </BsNav>
           </Offcanvas.Body>

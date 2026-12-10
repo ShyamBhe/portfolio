@@ -158,14 +158,14 @@ export const projects = [
     },
   },
   {
-    id: "library-system",
-    title: "Library Management System",
-    image: "/images/Library.png",
-    text: "Desktop application built with MS Access DB, C#, and SQL. Lets librarians and users log in, search, add and update library operations, digitalizing the library's workflow. Later updated for a client in React and ASP ,.NET web, using MS Azure for the database.",
+    id: "learning-management-system",
+    title: "Learning Management System",
+    image: "/images/LearningManagement.png",
+    text: "A full-stack LMS for managing teachers, courses, students, enrollments, lessons, quizzes, assignments, attendance, and student progress. Technologies and tools: ASP.NET Core, C#, Entity Framework, REST APIs, PostgreSQL/SQL Server, React, TypeScript, JWT authentication, Docker, Visual Studio Code, Git, Swagger, and Vite.",
     action: {
-      label: "Live Link",
+      label: "More Info",
       type: "anchor",
-      url: "https://github.com/Shyamraja/LibraryManagementSystem",
+      url: "https://github.com/ShyamBhe/platform_for_elearning_Csharp_typescript.git",
     },
   },
 ];
