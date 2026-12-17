@@ -37,6 +37,7 @@ export const chatText = {
       `• LinkedIn: ${c.linkedin}`,
     skillsIntro: "Shyam's technical background includes:",
     experienceIntro: "Shyam's professional experience includes:",
+    recommendationsIntro: "Recommendations for Shyam:",
     thesis:
       "Shyam's Master's thesis at the University of Turku was:\n\n" +
       '"Comparing the Accuracy and Efficiency of Existing AI Based Food Detection Tools"\n\n' +
@@ -107,6 +108,7 @@ export const chatText = {
       `• LinkedIn: ${c.linkedin}`,
     skillsIntro: "Shyamin tekninen osaaminen:",
     experienceIntro: "Shyamin työkokemus:",
+    recommendationsIntro: "Suosituksia Shyamille:",
     thesis:
       "Shyamin maisterin opinnäytetyö Turun yliopistossa oli:\n\n" +
       '"Comparing the Accuracy and Efficiency of Existing AI Based Food Detection Tools"\n\n' +
@@ -522,6 +524,20 @@ const INTENTS = [
       T.experienceIntro +
       "\n\n" +
       c.experience.map((i) => `• ${i.period} — ${i.text}`).join("\n"),
+  ],
+  [
+    "recommendations",
+    (c, T) =>
+      T.recommendationsIntro +
+      "\n\n" +
+      c.recommendations
+        .map((item) => {
+          const role = [item.title, item.organization].filter(Boolean).join(" · ");
+          const heading = `• ${item.author}${role ? ` — ${role}` : ""}`;
+          const email = item.email ? `\nEmail: ${item.email}` : "";
+          return `${heading}\n${item.text}${email}`;
+        })
+        .join("\n\n"),
   ],
   ["thesis", (c, T) => T.thesis],
   [
