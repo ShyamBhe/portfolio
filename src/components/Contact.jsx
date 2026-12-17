@@ -92,6 +92,7 @@ export default function Contact({ cvMessage, onRequestCv }) {
               className="mt-4 px-4"
               onClick={onRequestCv}
             >
+              <i className="fa-solid fa-file-lines me-2" aria-hidden="true" />
               {c.requestCv}
             </Button>
             <p className="text-success mt-2">{cvMessage}</p>
@@ -111,34 +112,55 @@ export default function Contact({ cvMessage, onRequestCv }) {
                 </label>
               </p>
 
-              <Form.Control
-                className="mb-3"
-                type="text"
-                name="name"
-                placeholder={c.name}
-                required
-                value={form.name}
-                onChange={handleChange}
-              />
-              <Form.Control
-                className="mb-3"
-                type="email"
-                name="email"
-                placeholder={c.email}
-                required
-                value={form.email}
-                onChange={handleChange}
-              />
-              <Form.Control
-                className="mb-3"
-                as="textarea"
-                rows={6}
-                name="message"
-                placeholder={c.message}
-                required
-                value={form.message}
-                onChange={handleChange}
-              />
+              <div className="contact-field mb-3">
+                <i
+                  className="fa-solid fa-user contact-field-icon"
+                  aria-hidden="true"
+                />
+                <Form.Control
+                  className="contact-field-control"
+                  type="text"
+                  name="name"
+                  placeholder={c.name}
+                  aria-label={c.name}
+                  required
+                  value={form.name}
+                  onChange={handleChange}
+                />
+              </div>
+              <div className="contact-field mb-3">
+                <i
+                  className="fa-solid fa-envelope contact-field-icon"
+                  aria-hidden="true"
+                />
+                <Form.Control
+                  className="contact-field-control"
+                  type="email"
+                  name="email"
+                  placeholder={c.email}
+                  aria-label={c.email}
+                  required
+                  value={form.email}
+                  onChange={handleChange}
+                />
+              </div>
+              <div className="contact-field contact-field-message mb-3">
+                <i
+                  className="fa-solid fa-message contact-field-icon"
+                  aria-hidden="true"
+                />
+                <Form.Control
+                  className="contact-field-control"
+                  as="textarea"
+                  rows={6}
+                  name="message"
+                  placeholder={c.message}
+                  aria-label={c.message}
+                  required
+                  value={form.message}
+                  onChange={handleChange}
+                />
+              </div>
 
               <Button
                 type="submit"
@@ -146,6 +168,10 @@ export default function Contact({ cvMessage, onRequestCv }) {
                 className="px-4"
                 disabled={sending}
               >
+                <i
+                  className={`fa-solid ${sending ? "fa-spinner fa-spin" : "fa-paper-plane"} me-2`}
+                  aria-hidden="true"
+                />
                 {sending ? c.sending : c.send}
               </Button>
               <span className="txt">{sendStatus}</span>

@@ -48,6 +48,7 @@ export default function Hero({ onRequestCv }) {
               className="btn-hero-outline"
               onClick={onRequestCv}
             >
+              <i className="fa-solid fa-file-lines me-2" aria-hidden="true" />
               {h.requestCv}
             </Button>
 
