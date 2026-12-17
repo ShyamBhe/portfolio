@@ -1,5 +1,5 @@
-import { useState, useEffect, useMemo, useRef } from "react";
-import ChatBot from "react-chatbotify";
+import { useState, useEffect, useMemo, useRef, useCallback } from "react";
+import ChatBot, { useChatWindow, useMessages } from "react-chatbotify";
 import { useSettings } from "../i18n/SettingsContext.jsx";
 import {
   chatText,
@@ -19,6 +19,192 @@ const ROBOT =
     <line x1="32" y1="22" x2="32" y2="14" stroke="#2ecc71" stroke-width="3"/>
     <circle cx="32" cy="12" r="3" fill="#2ecc71"/>
   </svg>`);
+
+function MinimizeChatButton({ label }) {
+  const { toggleChatWindow } = useChatWindow();
+
+  return (
+    <button
+      type="button"
+      onClick={() => toggleChatWindow(false)}
+      title={label}
+      aria-label={label}
+      style={{
+        display: "inline-flex",
+        alignItems: "center",
+        justifyContent: "center",
+        width: "32px",
+        height: "32px",
+        padding: 0,
+        border: 0,
+        background: "transparent",
+        color: "inherit",
+        fontSize: "24px",
+        lineHeight: 1,
+        cursor: "pointer",
+      }}
+    >
+      −
+    </button>
+  );
+}
+
+function CloseChatButton({ label, onClose }) {
+  return (
+    <button
+      type="button"
+      onClick={onClose}
+      title={label}
+      aria-label={label}
+      style={{
+        display: "inline-flex",
+        alignItems: "center",
+        justifyContent: "center",
+        width: "32px",
+        height: "32px",
+        padding: 0,
+        border: 0,
+        background: "transparent",
+        color: "inherit",
+        fontSize: "24px",
+        lineHeight: 1,
+        cursor: "pointer",
+      }}
+    >
+      ×
+    </button>
+  );
+}
+
+function messageToText(content) {
+  if (typeof content === "string" || typeof content === "number") {
+    return String(content);
+  }
+  if (Array.isArray(content)) {
+    return content.map(messageToText).join("");
+  }
+  if (content && typeof content === "object" && "props" in content) {
+    return messageToText(content.props.children);
+  }
+  return "";
+}
+
+async function downloadChatPdf(messages, lang, labels) {
+  const transcript = messages
+    .map((message) => ({
+      role: message.sender === "user" ? labels.userLabel : labels.assistantLabel,
+      text: messageToText(message.content).trim().replace(/•/g, "-"),
+    }))
+    .filter((message) => message.text);
+
+  if (transcript.length === 0) {
+    window.alert(labels.emptyChat);
+    return;
+  }
+
+  const { jsPDF } = await import("jspdf");
+  const pdf = new jsPDF({ unit: "pt", format: "a4" });
+  const margin = 48;
+  const pageWidth = pdf.internal.pageSize.getWidth();
+  const pageHeight = pdf.internal.pageSize.getHeight();
+  const textWidth = pageWidth - margin * 2;
+  let y = margin;
+
+  pdf.setFont("helvetica", "bold");
+  pdf.setFontSize(18);
+  pdf.text(labels.pdfTitle, margin, y);
+  y += 22;
+
+  pdf.setFont("helvetica", "normal");
+  pdf.setFontSize(9);
+  pdf.text(
+    `${labels.exportedAt}: ${new Date().toLocaleString(lang === "fi" ? "fi-FI" : "en-US")}`,
+    margin,
+    y,
+  );
+  y += 26;
+
+  const ensureSpace = (height) => {
+    if (y + height > pageHeight - margin) {
+      pdf.addPage();
+      y = margin;
+    }
+  };
+
+  transcript.forEach(({ role, text }) => {
+    ensureSpace(32);
+    pdf.setFont("helvetica", "bold");
+    pdf.setFontSize(11);
+    pdf.setTextColor(21, 122, 64);
+    pdf.text(role, margin, y);
+    y += 15;
+
+    pdf.setFont("helvetica", "normal");
+    pdf.setFontSize(10);
+    pdf.setTextColor(31, 41, 51);
+    const lines = pdf.splitTextToSize(text, textWidth);
+    lines.forEach((line) => {
+      ensureSpace(14);
+      pdf.text(line, margin, y);
+      y += 14;
+    });
+    y += 10;
+  });
+
+  const pageCount = pdf.getNumberOfPages();
+  for (let page = 1; page <= pageCount; page += 1) {
+    pdf.setPage(page);
+    pdf.setFont("helvetica", "normal");
+    pdf.setFontSize(8);
+    pdf.setTextColor(120, 120, 120);
+    pdf.text(`${page} / ${pageCount}`, pageWidth - margin, pageHeight - 22, {
+      align: "right",
+    });
+  }
+
+  pdf.save(`shyam-chat-${new Date().toISOString().slice(0, 10)}.pdf`);
+}
+
+function DownloadChatButton({ label, lang, labels }) {
+  const { messages } = useMessages();
+
+  return (
+    <button
+      type="button"
+      onClick={() => void downloadChatPdf(messages, lang, labels)}
+      title={label}
+      aria-label={label}
+      style={{
+        display: "inline-flex",
+        alignItems: "center",
+        justifyContent: "center",
+        width: "32px",
+        height: "32px",
+        padding: 0,
+        border: 0,
+        background: "transparent",
+        color: "inherit",
+        cursor: "pointer",
+      }}
+    >
+      <svg
+        aria-hidden="true"
+        width="18"
+        height="18"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+        <path d="m7 10 5 5 5-5" />
+        <path d="M12 15V3" />
+      </svg>
+    </button>
+  );
+}
 
 // ============================================================
 // GEMINI (via Netlify function) WITH LOCAL FALLBACK
@@ -192,11 +378,11 @@ export default function Chatbot() {
     return () => window.removeEventListener("rcb-toggle-chat-window", onToggle);
   }, []);
 
-  function clearHistory() {
+  const clearHistory = useCallback(() => {
     Object.keys(sessionStorage)
       .filter((key) => key.startsWith("rcb"))
       .forEach((key) => sessionStorage.removeItem(key));
-  }
+  }, []);
 
   // Switching language restarts the conversation in the new language
   // (old messages would otherwise stay in the previous language) and keeps
@@ -212,12 +398,12 @@ export default function Chatbot() {
     setChatKey((previous) => previous + 1);
   }, [lang]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  function startNewChat() {
+  const startNewChat = useCallback(() => {
     clearHistory();
     setReopen(false);
     setChatKey((previous) => previous + 1);
     setIsOpen(false); // remounted chat starts closed; reopen via launcher
-  }
+  }, [clearHistory]);
 
   // Flow, settings and styles. Flow/settings change with the language only;
   // the remount above makes sure they are re-read.
@@ -255,6 +441,20 @@ export default function Chatbot() {
         title: T.headerTitle,
         subtitle: T.headerSubtitle,
         avatar: ROBOT,
+        buttons: [
+          <MinimizeChatButton key="minimize" label={T.minimize} />,
+          <DownloadChatButton
+            key="download-pdf"
+            label={T.downloadChat}
+            lang={lang}
+            labels={T}
+          />,
+          <CloseChatButton
+            key="close"
+            label={T.closeChat}
+            onClose={startNewChat}
+          />,
+        ],
       },
       // Robot next to every bot message
       botBubble: { showAvatar: true, avatar: ROBOT },
@@ -265,7 +465,7 @@ export default function Chatbot() {
       // Keep the conversation when the page refreshes
       chatHistory: { storageType: "SESSION_STORAGE" },
     }),
-    [T, reopen],
+    [T, reopen, startNewChat],
   );
 
   const styles = useMemo(() => buildStyles(theme), [theme]);
