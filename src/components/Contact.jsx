@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Button, Col, Container, Form, Row } from "react-bootstrap";
 import { useSettings } from "../i18n/SettingsContext.jsx";
 
@@ -15,6 +15,12 @@ export default function Contact({ cvMessage, onRequestCv }) {
   const [form, setForm] = useState({ name: "", email: "", message: "" });
   const [sending, setSending] = useState(false);
   const [sendStatus, setSendStatus] = useState("");
+  const sendStatusTimer = useRef(null);
+
+  useEffect(
+    () => () => clearTimeout(sendStatusTimer.current),
+    [],
+  );
 
   function handleChange(e) {
     setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
@@ -22,17 +28,25 @@ export default function Contact({ cvMessage, onRequestCv }) {
 
   async function handleSubmit(e) {
     e.preventDefault();
+    clearTimeout(sendStatusTimer.current);
+    sendStatusTimer.current = null;
     setSending(true);
     setSendStatus(c.sending);
 
     try {
-      await fetch("/", {
+      const response = await fetch("/", {
         method: "POST",
         headers: { "Content-Type": "application/x-www-form-urlencoded" },
         body: encodeFormData({ "form-name": "contact", ...form }),
       });
+      if (!response.ok) throw new Error(`Contact submission failed: ${response.status}`);
+
       setSendStatus(c.sent);
       setForm({ name: "", email: "", message: "" });
+      sendStatusTimer.current = setTimeout(() => {
+        setSendStatus("");
+        sendStatusTimer.current = null;
+      }, 2000);
     } catch (err) {
       setSendStatus(c.failed);
     } finally {
@@ -174,7 +188,9 @@ export default function Contact({ cvMessage, onRequestCv }) {
                 />
                 {sending ? c.sending : c.send}
               </Button>
-              <span className="txt">{sendStatus}</span>
+              <span className="txt" role="status" aria-live="polite">
+                {sendStatus}
+              </span>
             </Form>
           </Col>
         </Row>
