@@ -1,9 +1,11 @@
-import { Button, Card, Col, Container, Row } from "react-bootstrap";
+import { useState } from "react";
+import { Button, Card, Col, Container, Modal, Row } from "react-bootstrap";
 import { useSettings } from "../i18n/SettingsContext.jsx";
 
 export default function Projects() {
   const { t, content } = useSettings();
   const { projects } = content;
+  const [selectedProject, setSelectedProject] = useState(null);
 
   function handleAction(project) {
     if (project.action.type === "alert") {
@@ -11,6 +13,31 @@ export default function Projects() {
     } else if (project.action.type === "window") {
       window.open(project.action.url, "_blank", "noopener,noreferrer");
     }
+  }
+
+  function getCaseStudy(project) {
+    if (project.caseStudy) return project.caseStudy;
+
+    const isFinnish = langIsFinnish(t);
+    return {
+      role: isFinnish
+        ? "Toteutin projektin suunnittelun, kehityksen ja teknisen toteutuksen."
+        : "Designed and implemented the project across planning, development, and technical delivery.",
+      challenge: isFinnish
+        ? "Tarvittiin käytännöllinen ratkaisun toteutus, joka yhdistää käyttäjätarpeen, teknisen toteutuksen ja luotettavan käyttökokemuksen."
+        : "The project required a practical implementation that balanced user needs, technical delivery, and a reliable experience.",
+      approach: project.text,
+      result: isFinnish
+        ? "Projektin avulla toteutettiin toimiva sovellus tai järjestelmä, joka osoittaa sovellettavan ohjelmistokehityksen ja tekoälyn osaamisen."
+        : "The project delivered a working application or system that demonstrates practical software engineering and applied AI capabilities.",
+      technologies: isFinnish
+        ? "Teknologiavalinnat ja toteutustiedot kuvataan projektin tekstissä."
+        : "Technology choices and implementation details are summarized in the project description.",
+    };
+  }
+
+  function langIsFinnish(translation) {
+    return translation.projects.title === "Työt & Projektit";
   }
 
   return (
@@ -35,7 +62,15 @@ export default function Projects() {
 
                   <Card.Text>{project.text}</Card.Text>
 
-                  <div className="mt-auto">
+                  <div className="project-card-actions mt-auto">
+                    <Button
+                      variant="success"
+                      size="sm"
+                      onClick={() => setSelectedProject(project)}
+                    >
+                      <i className="fa-solid fa-book-open me-2" aria-hidden="true" />
+                      {t.projects.viewCaseStudy}
+                    </Button>
                     {project.action.type === "anchor" ? (
                       <Button
                         variant="success"
@@ -60,6 +95,57 @@ export default function Projects() {
           ))}
         </Row>
       </Container>
+
+      <Modal
+        show={Boolean(selectedProject)}
+        onHide={() => setSelectedProject(null)}
+        centered
+        size="lg"
+        aria-labelledby="project-case-study-title"
+      >
+        {selectedProject && (
+          <>
+            <Modal.Header closeButton>
+              <Modal.Title as="h3" id="project-case-study-title">
+                {selectedProject.title}
+              </Modal.Title>
+            </Modal.Header>
+            <Modal.Body>
+              <div className="case-study-grid">
+                {[
+                  [t.projects.caseStudy.role, getCaseStudy(selectedProject).role],
+                  [t.projects.caseStudy.challenge, getCaseStudy(selectedProject).challenge],
+                  [t.projects.caseStudy.approach, getCaseStudy(selectedProject).approach],
+                  [t.projects.caseStudy.result, getCaseStudy(selectedProject).result],
+                  [t.projects.caseStudy.technologies, getCaseStudy(selectedProject).technologies],
+                ].map(([label, value]) => (
+                  <section className="case-study-item" key={label}>
+                    <h4>{label}</h4>
+                    <p>{value}</p>
+                  </section>
+                ))}
+              </div>
+            </Modal.Body>
+            <Modal.Footer>
+              <Button variant="secondary" onClick={() => setSelectedProject(null)}>
+                {t.projects.caseStudy.close}
+              </Button>
+              {selectedProject.action.type === "anchor" ? (
+                <Button variant="success" href={selectedProject.action.url} target="_blank">
+                  {selectedProject.action.label}
+                </Button>
+              ) : (
+                <Button
+                  variant="success"
+                  onClick={() => handleAction(selectedProject)}
+                >
+                  {selectedProject.action.label}
+                </Button>
+              )}
+            </Modal.Footer>
+          </>
+        )}
+      </Modal>
     </section>
   );
 }

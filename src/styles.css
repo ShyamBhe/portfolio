@@ -831,6 +831,70 @@ body::before {
   transition: transform 0.4s ease;
 }
 
+.project-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.project-card-actions .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  border-width: 1px;
+}
+
+.project-card-actions .btn-success {
+  background: var(--green);
+  border-color: var(--green);
+  color: #06210f;
+  font-weight: 700;
+  box-shadow: 0 6px 16px rgba(46, 204, 113, 0.18);
+}
+
+.project-card-actions .btn-success:hover,
+.project-card-actions .btn-success:focus {
+  background: #58d68d;
+  border-color: #58d68d;
+  color: #06210f;
+}
+
+.case-study-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.case-study-item {
+  padding: 1rem;
+  border: 1px solid var(--card-border);
+  border-radius: 8px;
+  background: var(--chip-bg);
+}
+
+.case-study-item h4 {
+  margin-bottom: 0.5rem;
+  color: var(--highlight);
+  font-size: 1rem;
+}
+
+.case-study-item p {
+  margin: 0;
+  line-height: 1.65;
+}
+
+:root[data-theme="light"] .project-card-actions .btn-outline-light {
+  --bs-btn-color: #1f2933;
+  --bs-btn-border-color: #1f2933;
+}
+
+@media (max-width: 575.98px) {
+  .case-study-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 .project-card:hover .card-img-top {
   transform: scale(1.03);
 }

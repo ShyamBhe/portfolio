@@ -85,6 +85,13 @@ export const projects = [
     title: "AIoT Based Machine Vision System for Calorie Tracking",
     image: "/images/systems.JPG",
     text: "This is my latest advanced AIoT system work, ongoing at the University of Turku. I researched and developed a machine vision-based food detection system for analysis and re-correction of food detection. Developed with AI/ML algorithms, React, Python, advanced image processing libraries and sensors. With 3 novel publications and a product tested in hospital and restaurant settings. Solved key challenges and enhanced accuracy.",
+    caseStudy: {
+      role: "Lead AI and software engineer; research, implementation, validation, and system integration.",
+      challenge: "AI-generated food predictions needed reliable validation and correction in real hospital and restaurant workflows.",
+      approach: "Combined machine vision, contextual and standardized ground-truth data, sensor inputs, and a React/Python platform for detection, review, and re-correction.",
+      result: "Improved food identification and weight estimation, contributed to three publications, and validated the platform in real-world settings.",
+      technologies: "React, Python, machine vision, AI/ML, image processing, sensors, FastAPI, and AIoT.",
+    },
     action: {
       label: "Live Link",
       type: "window",
@@ -95,7 +102,14 @@ export const projects = [
     id: "mental-health",
     title: "Agentic AI integrated Mental Health Care System",
     image: "/images/mentalUI.png",
-    text: "An ongoing, versatile AI/ML-assisted joint mental health care advanced work, a platform for all concerned parties (clinicians, hospitals and patients). Possible to discuss with trained AI models and human specialists (if needed at the end) based on needs. Sensors, NlP,LLMs, integrated responsible AI system. This is going to bea patented product. Building withdeep learning and NLP-based algorithms, with integrated sensors for voice, heart-rate and other data.",
+    text: "An ongoing, versatile AI/ML-assisted joint mental health care advanced work, a platform for all concerned parties (clinicians, hospitals and patients). Possible to discuss with trained AI models and human specialists (if needed at the end) based on needs. Sensors, NLP, LLMs, integrated responsible AI system. This is going to be a patented product. Building with deep learning and NLP-based algorithms, with integrated sensors for voice, heart-rate and other data.",
+    caseStudy: {
+      role: "Full-stack and applied-AI engineer across system design, AI workflows, sensor integration, and responsible-AI considerations.",
+      challenge: "Mental-health support must be accessible while remaining safe, context-aware, and appropriate for clinician oversight.",
+      approach: "Designed an agentic support workflow that combines trained AI models, structured patient context, human escalation, and multimodal sensor data.",
+      result: "Created a researched, evolving prototype for responsible mental-health assistance, with sensitive implementation details protected by patent considerations.",
+      technologies: "React, FastAPI, Python, deep learning, NLP, LLMs, agentic AI, voice and heart-rate sensors.",
+    },
     action: {
       label: "Live Link",
       type: "anchor",
@@ -107,6 +121,13 @@ export const projects = [
   "title": "AI Software Engineering Agent",
   "image": "/images/swui.png",
   "text": "An AI-powered software engineering agent that automates the development workflow: understanding tasks, exploring codebases, planning implementations, writing code, running tests, fixing errors, reviewing changes, and performing security checks. Built with Claude API, LangGraph, FastAPI, Docker, and GitHub, with isolated Git branches and human approval before merging pull requests.",
+  "caseStudy": {
+    "role": "AI application engineer responsible for workflow design, tool orchestration, repository isolation, and human approval gates.",
+    "challenge": "Automating software changes was risky when repository state, test failures, security issues, and user intent could be misinterpreted.",
+    "approach": "Built an agent workflow that separates exploration, planning, implementation, validation, review, and security checks across isolated Git branches.",
+    "result": "Produced a controlled engineering workflow where AI-generated changes remain reviewable and merge approval stays with a human.",
+    "technologies": "Claude API, LangGraph, FastAPI, Python, Docker, Git, GitHub, and isolated pull-request workflows.",
+  },
   "action": {
     "label": "More Info",
     "type": "anchor",

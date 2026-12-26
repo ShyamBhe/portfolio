@@ -61,7 +61,18 @@ export const ui = {
       },
     },
 
-    projects: { title: "Works & Projects" },
+    projects: {
+      title: "Works & Projects",
+      viewCaseStudy: "View Case Study",
+      caseStudy: {
+        role: "My role",
+        challenge: "Challenge",
+        approach: "Approach",
+        result: "Outcome",
+        technologies: "Technologies",
+        close: "Close",
+      },
+    },
 
     publications: {
       title: "Publications Based on My Research and Development work",
@@ -159,7 +170,18 @@ export const ui = {
       },
     },
 
-    projects: { title: "Työt & Projektit" },
+    projects: {
+      title: "Työt & Projektit",
+      viewCaseStudy: "Näytä tapaustutkimus",
+      caseStudy: {
+        role: "Roolini",
+        challenge: "Haaste",
+        approach: "Ratkaisu",
+        result: "Tulos",
+        technologies: "Teknologiat",
+        close: "Sulje",
+      },
+    },
 
     publications: {
       title: "Julkaisut tutkimus- ja kehitystyöstäni",

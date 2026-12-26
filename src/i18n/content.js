@@ -79,11 +79,25 @@ const fi = {
     "calorie-tracking": {
       title: "AIoT-pohjainen konenäköjärjestelmä kalorien seurantaan",
       text: "Tämä on uusin edistynyt AIoT-järjestelmäni, jota kehitetään parhaillaan Turun yliopistossa. Tutkin ja kehitin konenäköön perustuvan ruoantunnistusjärjestelmän, joka analysoi ruokaa ja korjaa tunnistustuloksia. Toteutettu tekoäly- ja koneoppimisalgoritmeilla, Reactilla, Pythonilla, edistyneillä kuvankäsittelykirjastoilla ja antureilla. Kolme uutta julkaisua, ja tuote on testattu sairaala- ja ravintolaympäristöissä. Ratkaisi keskeisiä haasteita ja paransi tarkkuutta.",
+      caseStudy: {
+        role: "Johtava tekoäly- ja ohjelmistoinsinööri: tutkimus, toteutus, validointi ja järjestelmäintegraatio.",
+        challenge: "Tekoälyn ruoantunnistustulokset vaativat luotettavan validoinnin ja korjauksen tosielämän sairaala- ja ravintolatyönkuluissa.",
+        approach: "Yhdistin konenäön, kontekstuaalisen vertailudatan, anturitiedon ja React/Python-alustan tunnistukseen, tarkistukseen ja tulosten korjaukseen.",
+        result: "Paransi ruoantunnistusta ja painonestimointia, johti kolmeen julkaisuun ja varmisti alustan toimivuuden todellisissa ympäristöissä.",
+        technologies: "React, Python, konenäkö, tekoäly ja koneoppiminen, kuvankäsittely, anturit, FastAPI ja AIoT.",
+      },
       action: { label: "Projektin linkki" },
     },
     "mental-health": {
       title: "Sovelletun tekoälyn mielenterveyshoitojärjestelmä",
       text: "Käynnissä oleva, monipuolinen tekoäly- ja koneoppimisavusteinen mielenterveyshoidon projekti: alusta, jolla potilaat voivat keskustella koulutettujen tekoälymallien ja tarvittaessa ihmisasiantuntijoiden kanssa oireidensa ja tarpeidensa pohjalta. Kokonainen älykäs järjestelmä vastuullisella tekoälyllä. Tuote on patentoitava, joten kaikkea tietoa ei voi jakaa. Toteutettu Reactilla, FastAPI:lla sekä deep learning- ja NLP-pohjaisilla algoritmeilla, ja mukana on integroituja antureita äänelle, sykkeelle ja muulle datalle.",
+      caseStudy: {
+        role: "Full-stack- ja soveltavan tekoälyn insinööri järjestelmäsuunnittelussa, tekoälytyönkuluissa, anturi-integraatiossa ja vastuullisen tekoälyn huomioinnissa.",
+        challenge: "Mielenterveyden tuen tulee olla helposti saavutettavaa, turvallista, kontekstia ymmärtävää ja soveltua asiantuntijoiden ohjaukseen.",
+        approach: "Suunnittelin agenttipohjaisen työnkulun, jossa yhdistyvät koulutetut tekoälymallit, potilaskohtaiseen kontekstiin perustuva tieto, ihmisen eskalointi ja multimodaaliset anturitiedot.",
+        result: "Loimme kehitettävän prototyypin vastuulliseen mielenterveyden tueen; yksityiskohtaiset toteutuskysymykset on suojattu patentointiharkintojen vuoksi.",
+        technologies: "React, FastAPI, Python, deep learning, NLP, LLM-mallit, agenttitekoinen tekoäly sekä ääni- ja sykeanturit.",
+      },
       action: {
         label: "Lisätietoa",
         alertText:
@@ -93,6 +107,13 @@ const fi = {
     "software-engineering-agent": {
       title: "Tekoälyavusteinen ohjelmistokehitysagentti",
       text: "Tekoälypohjainen ohjelmistokehitysagentti automatisoi kehitystyönkulun tehtävien ymmärtämisestä koodipohjan tutkimiseen, toteutuksen suunnitteluun, koodin kirjoittamiseen, testien suorittamiseen, virheiden korjaamiseen, muutosten tarkistamiseen ja tietoturvatarkastuksiin. Toteutettu Claude API:lla, LangGraphilla, FastAPI:lla, Dockerilla ja GitHubilla. Agentti käyttää eristettyjä Git-haaroja, ja pull requestien yhdistäminen edellyttää ihmisen hyväksyntää.",
+      caseStudy: {
+        role: "Tekoälysovellusten insinööri: työnkulun suunnittelu, työkalujen orkestrointi, Git-ympäristöjen eristäminen ja hyväksyntäportit.",
+        challenge: "Ohjelmistomuutosten automatisointi oli riskialtista, kun koodipohja, testivirheet, tietoturva ja käyttäjän tarkoitus saattoivat jäädä väärin tulkituiksi.",
+        approach: "Rakensin työnkulun, joka erottaa tutkimuksen, suunnittelun, toteutuksen, validoimisen, tarkastuksen ja tietoturvatarkistukset eristetyillä Git-haaroilla.",
+        result: "Toteutin valvotun kehitystyönkulun, jossa tekoälyn muutokset ovat tarkastettavissa ja yhdistämisen hyväksyy ihminen.",
+        technologies: "Claude API, LangGraph, FastAPI, Python, Docker, Git, GitHub ja eristetyt pull request -työnkulut.",
+      },
       action: { label: "Lisätietoa" },
     },
     "country-finder": {
