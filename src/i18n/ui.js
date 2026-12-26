@@ -64,6 +64,14 @@ export const ui = {
     projects: {
       title: "Works & Projects",
       viewCaseStudy: "View Case Study",
+      filters: {
+        all: "All",
+        ai: "AI / ML",
+        fullStack: "Full-Stack",
+        data: "Data",
+        research: "Research",
+      },
+      projectCount: (count) => `${count} project${count === 1 ? "" : "s"}`,
       caseStudy: {
         role: "My role",
         challenge: "Challenge",
@@ -173,6 +181,14 @@ export const ui = {
     projects: {
       title: "Työt & Projektit",
       viewCaseStudy: "Näytä tapaustutkimus",
+      filters: {
+        all: "Kaikki",
+        ai: "Tekoäly / koneoppiminen",
+        fullStack: "Full-stack",
+        data: "Data",
+        research: "Tutkimus",
+      },
+      projectCount: (count) => `${count} projektia`,
       caseStudy: {
         role: "Roolini",
         challenge: "Haaste",

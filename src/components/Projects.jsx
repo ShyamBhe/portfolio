@@ -6,6 +6,18 @@ export default function Projects() {
   const { t, content } = useSettings();
   const { projects } = content;
   const [selectedProject, setSelectedProject] = useState(null);
+  const [activeFilter, setActiveFilter] = useState("all");
+
+  const filters = [
+    ["all", t.projects.filters.all],
+    ["ai", t.projects.filters.ai],
+    ["full-stack", t.projects.filters.fullStack],
+    ["data", t.projects.filters.data],
+    ["research", t.projects.filters.research],
+  ];
+  const filteredProjects = activeFilter === "all"
+    ? projects
+    : projects.filter((project) => project.categories?.includes(activeFilter));
 
   function handleAction(project) {
     if (project.action.type === "alert") {
@@ -45,8 +57,25 @@ export default function Projects() {
       <Container>
         <h2 className="sub-title">{t.projects.title}</h2>
 
+        <div className="project-filter-bar" role="group" aria-label={t.projects.title}>
+          {filters.map(([filterId, label]) => (
+            <button
+              key={filterId}
+              type="button"
+              className={`project-filter-btn${activeFilter === filterId ? " active" : ""}`}
+              aria-pressed={activeFilter === filterId}
+              onClick={() => setActiveFilter(filterId)}
+            >
+              {label}
+            </button>
+          ))}
+          <span className="project-result-count" aria-live="polite">
+            {t.projects.projectCount(filteredProjects.length)}
+          </span>
+        </div>
+
         <Row className="g-4">
-          {projects.map((project) => (
+          {filteredProjects.map((project) => (
             <Col key={project.id} xs={12} sm={6} lg={3}>
               <Card className="project-card h-100">
                 <Card.Img

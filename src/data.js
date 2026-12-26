@@ -82,6 +82,7 @@ export const education = [
 export const projects = [
   {
     id: "calorie-tracking",
+    categories: ["ai", "research"],
     title: "AIoT Based Machine Vision System for Calorie Tracking",
     image: "/images/systems.JPG",
     text: "This is my latest advanced AIoT system work, ongoing at the University of Turku. I researched and developed a machine vision-based food detection system for analysis and re-correction of food detection. Developed with AI/ML algorithms, React, Python, advanced image processing libraries and sensors. With 3 novel publications and a product tested in hospital and restaurant settings. Solved key challenges and enhanced accuracy.",
@@ -100,6 +101,7 @@ export const projects = [
   },
   {
     id: "mental-health",
+    categories: ["ai", "full-stack", "research"],
     title: "Agentic AI integrated Mental Health Care System",
     image: "/images/mentalUI.png",
     text: "An ongoing, versatile AI/ML-assisted joint mental health care advanced work, a platform for all concerned parties (clinicians, hospitals and patients). Possible to discuss with trained AI models and human specialists (if needed at the end) based on needs. Sensors, NLP, LLMs, integrated responsible AI system. This is going to be a patented product. Building with deep learning and NLP-based algorithms, with integrated sensors for voice, heart-rate and other data.",
@@ -118,6 +120,7 @@ export const projects = [
   },
   {
   "id": "software-engineering-agent",
+  "categories": ["ai", "full-stack"],
   "title": "AI Software Engineering Agent",
   "image": "/images/swui.png",
   "text": "An AI-powered software engineering agent that automates the development workflow: understanding tasks, exploring codebases, planning implementations, writing code, running tests, fixing errors, reviewing changes, and performing security checks. Built with Claude API, LangGraph, FastAPI, Docker, and GitHub, with isolated Git branches and human approval before merging pull requests.",
@@ -136,6 +139,7 @@ export const projects = [
 },
   {
     id: "country-finder",
+    categories: ["ai", "full-stack"],
     title: "Country Finder AI assisted App",
     image: "/images/countryuiai.png",
     text: "An AI poweredchatbot assisted countryfinder, users can get info from chatbot Shows detailed country information, or specific answer for questions related to country.Users can get summary and detail info about country from app. Also lets users chat with an AI-assisted bot for country info, and displays details on an interactive map. built with React, OpenAI, Gemini, React Hooks and CSS. Country finder API has been used to fetch the information from Country. ",
@@ -147,6 +151,7 @@ export const projects = [
   },
   {
     id: "autoanalytics",
+    categories: ["ai", "data", "full-stack"],
     title: "AutoAnalytics: Automated Data Analysis Platform",
     image: "/images/autoAnalysis.png",
     text: "A web platform that analyzes data automatically and updates itself when new or changed data arrives. It loads only new or changed records, cleans messy CSV, JSON, XML and Excel files by finding missing values, outliers and duplicates, and produces plain-language findings with charts for distributions, trends and correlations. Built with Python, FastAPI, pandas, SQLite, Chart.js and Docker.",
@@ -158,6 +163,7 @@ export const projects = [
   },
   {
     id: "cv-maker",
+    categories: ["full-stack"],
     title: "Full-Stack CV Maker Application",
     image: "/images/cvui.png",
     text: "A full-stack web application for creating professional CVs quickly and easily. Features CV creation, PDF generation, document parsing, and downloadable, printable CVs. Built with FastAPI, Python, React, and deployed online in render. Users no need to Login for basic use. To download users need to register with email and password",
@@ -169,6 +175,7 @@ export const projects = [
   },
   {
     id: "digital-repo",
+    categories: ["full-stack", "research"],
     title: "National Digital Repository",
     image: "/images/NationalDigitalRepo.png",
     text: "Part of a broader R&D project, built in React and Redux with a Python/FastAPI backend and authentication. Was a real product developed for University's project.UI developed for an educational project for searching and uploading thesis information from students.  Only a sample UI is included here.",
@@ -180,6 +187,7 @@ export const projects = [
   },
   {
     id: "learning-management-system",
+    categories: ["full-stack"],
     title: "Learning Management System",
     image: "/images/LearningManagement.png",
     text: "A full-stack LMS for managing teachers, courses, students, enrollments, lessons, quizzes, assignments, attendance, and student progress. Technologies and tools: ASP.NET Core, C#, Entity Framework, REST APIs, PostgreSQL/SQL Server, React, TypeScript, JWT authentication, Docker, Visual Studio Code, Git, Swagger, and Vite.",
