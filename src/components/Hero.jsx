@@ -37,6 +37,19 @@ export default function Hero({ onRequestCv }) {
 
           <p className="profile-text">{h.profile}</p>
 
+          <div className="availability-panel" aria-label={h.availability.label}>
+            <div className="availability-status">
+              <span className="availability-dot" aria-hidden="true" />
+              <strong>{h.availability.label}:</strong>
+              <span>{h.availability.roles}</span>
+            </div>
+            <div className="availability-details">
+              <span>{h.location}</span>
+              <span>{h.availability.workRight}</span>
+              <span>{h.availability.notice}</span>
+            </div>
+          </div>
+
           <div className="hero-buttons d-flex flex-column flex-sm-row justify-content-center gap-2 gap-sm-3">
             <Button href="#projects" variant="success">
               {h.viewProjects}

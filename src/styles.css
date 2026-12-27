@@ -369,6 +369,51 @@ body::before {
   margin: 0 auto 1.75rem;
 }
 
+/* Hero availability */
+.availability-panel {
+  max-width: 700px;
+  margin: 0 auto 1.25rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--card-border);
+  border-radius: 8px;
+  background: var(--chip-bg);
+  text-align: center;
+}
+
+.availability-status {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--heading);
+}
+
+.availability-dot {
+  width: 8px;
+  height: 8px;
+  flex: 0 0 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 12px var(--accent);
+}
+
+.availability-details {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem 0.85rem;
+  margin-top: 0.45rem;
+  color: var(--location-text);
+  font-size: clamp(12px, 1.2vw, 14px);
+}
+
+.availability-details span:not(:last-child)::after {
+  content: "·";
+  margin-left: 0.85rem;
+  opacity: 0.6;
+}
+
 /* Hero buttons */
 .header-text .d-flex {
   display: flex;

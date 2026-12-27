@@ -42,7 +42,13 @@ export const ui = {
         "3+ Publications",
       ],
       location: "Helsinki, Finland",
-      years: "8+ years in AI,  Software Engineering and Finland",
+      years: "8+ years in AI, Software Engineering and Finland",
+      availability: {
+        label: "Available for",
+        roles: "Full-stack / AI / data engineering roles",
+        workRight: "Unrestricted work right in Finland",
+        notice: "Notice period: Negotiable",
+      },
     },
 
     about: {
@@ -158,7 +164,13 @@ export const ui = {
         "3+ julkaisua",
       ],
       location: "Helsinki, Suomi",
-      years: "8+vuotta AI, Software Engineering Ja Suomessa,",
+      years: "8+ vuotta AI- ja ohjelmistokehitystä Suomessa",
+      availability: {
+        label: "Saatavilla",
+        roles: "Full-stack-, tekoäly- tai data-insinöörin tehtäviin",
+        workRight: "Rajoittamaton työoikeus Suomessa",
+        notice: "Ilmoitusaika: Neuvoteltavissa",
+      },
     },
 
     about: {
